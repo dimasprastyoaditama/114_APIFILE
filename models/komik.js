@@ -29,4 +29,10 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "komik",
         timestamps: true
     });
+    komik.associate = (models) => {
+        komik.belongsTo(models.Penulis, {
+            foreignKey: "penulis_id",
+            as: "penulis"
+        });
+    }
 }
