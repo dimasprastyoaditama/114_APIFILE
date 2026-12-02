@@ -1,7 +1,7 @@
 module.exports = (sequelize, DataTypes) => {
     const Komik = sequelize.define("Komik", {
         id: {
-            type: DataTypes.INTEGRER,
+            type: DataTypes.INTEGER,
             primaryKey: true,
             autoIncrement: true  
         },
@@ -29,17 +29,20 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "komik",
         timestamps: true
     });
-    komik.associate = (models) => {
-        komik.belongsTo(models.Penulis, {
+
+    Komik.associate = (models) => {
+        Komik.belongsTo(models.Penulis, {
             foreignKey: "penulis_id",
             as: "penulis"
         });
+
         Komik.belongsToMany(models.Genre, {
-            through: "Komik_Genre",
+            through: "komik_genre",
             foreignKey: "komik_id",
             otherKey: "genre_id",
             as: "genre"
         });
     };
+
     return Komik;
 };
